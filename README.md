@@ -1,38 +1,36 @@
-# Interactive Flower
+# Interactive Flower Garden — L-System & Computer Vision
 
-**[Live demo →](https://aayansheraz.github.io/interactive-flowers/)** — works with your mouse; enable the webcam for hand tracking.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Webcam_&_Mouse_Controlled-00C853?style=flat&logo=github)](https://aayansheraz.github.io/interactive-flowers/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![HTML5 Canvas](https://img.shields.io/badge/HTML5_Canvas-Generative_Art-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)
+[![MediaPipe Vision](https://img.shields.io/badge/MediaPipe-Hand_Tracking-0097A7?style=flat&logo=google)](https://developers.google.com/mediapipe)
 
-![Interactive Flower screenshot](.github/screenshot.png)
+**[🚀 Experience Live Interactive Hand-Tracked Garden →](https://aayansheraz.github.io/interactive-flowers/)**
 
-A web recreation of the TouchDesigner "Interactive Flower" concept — a plant grown
-from an **L-system** grammar that sways and blooms in response to your hand,
-tracked through the webcam with **MediaPipe**.
+![Interactive Flowers Screenshot](.github/screenshot.png)
 
-## How it works
+A generative web application inspired by TouchDesigner creative coding principles. Features an algorithmic **L-system** plant structure drawn with turtle graphics on HTML5 Canvas. The plant grows procedurally from a seed, swaying and blooming dynamically via real-time browser hand tracking powered by **Google MediaPipe Vision**.
 
-- **L-system** — the bouquet comes from the branching grammar
-  `X -> F[+X][-X]`, expanded 4 times and drawn with turtle graphics on a
-  `<canvas>`. Every leftover `X` is a branch tip that gets a glowing lotus
-  flower (pre-rendered sprite). It grows from a seed over ~14 seconds.
-- **Look** — glowing gold-orange lotus heads on neon-blue stems over a warm
-  sunset gradient, with glassmorphism UI panels and live Grow / Bloom
-  readouts.
-- **Hand tracking** — click *Enable Hand Tracking* to load MediaPipe's
-  HandLandmarker (from CDN, runs fully in the browser):
-  - Move your hand **left / right** → wind blows through the plant
-  - **Pinch** your thumb and index finger **open / closed** → flowers bloom / close
-- **Mouse fallback** — without a camera, mouse X controls wind and mouse Y
-  controls bloom.
+---
 
-## Run it
+## 🌟 Algorithmic & Interaction Mechanics
 
-It is a single static file — no build step, no dependencies to install.
+- **L-System Generative Grammar:** Recursive production rule `X -> F[+X][-X]` expanded 4 iterations, rendering procedural branch tips with glowing lotus sprites.
+- **MediaPipe Hand Gesture Control:** Browser-based `HandLandmarker` tracking hand coordinates for wind velocity (X-axis movement) and pinch distance (bloom state).
+- **Mouse Fallback Interface:** Full fall-back support for non-webcam environments binding cursor X/Y coordinates to wind and bloom triggers.
 
-Open `index.html` in a browser, or serve the folder:
+---
 
-```
+## 💻 Local Execution
+
+Open `index.html` directly in any web browser or serve with static server:
+
+```bash
 npx serve .
 ```
 
-Note: hand tracking needs camera permission, which browsers only grant on
-`localhost` or HTTPS (fine for shared hosting).
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
